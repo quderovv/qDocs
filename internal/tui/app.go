@@ -213,7 +213,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 
 func (m Model) View() string {
 	var out strings.Builder
-	out.WriteString("qDocs (v1.0.0)\n")
+	out.WriteString("qDocs (v1.1.0)\n")
 	out.WriteString(fmt.Sprintf("Status: %s\n", m.status))
 	if m.outputDir != "" {
 		out.WriteString(fmt.Sprintf("Output: %s\n", m.outputDir))

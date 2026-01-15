@@ -6,7 +6,7 @@
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 [![Status](https://img.shields.io/badge/Status-Active-2ea44f)](#)
 
-Version: 1.0.0
+Version: 1.1.0
 
 Single-binary static documentation generator.
 

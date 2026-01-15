@@ -18,20 +18,26 @@ func Ensure(configPath string, writeConfig bool) error {
 	if rootDir == "." {
 		rootDir = "."
 	}
-	if err := writeEmbeddedTree(filepath.Join(rootDir, "assets"), "assets"); err != nil {
-		return err
-	}
-	if err := writeEmbeddedTree(filepath.Join(rootDir, "contents"), "contents"); err != nil {
-		return err
-	}
-	if !writeConfig {
-		return nil
-	}
+
+	configExists := false
 	if _, err := os.Stat(configPath); err == nil {
-		return nil
+		configExists = true
 	} else if !os.IsNotExist(err) {
 		return fmt.Errorf("stat config: %w", err)
 	}
+
+	if !configExists {
+		if err := writeEmbeddedTree(filepath.Join(rootDir, "assets"), "assets"); err != nil {
+			return err
+		}
+		if err := writeEmbeddedTree(filepath.Join(rootDir, "contents"), "contents"); err != nil {
+			return err
+		}
+	}
+	if !writeConfig || configExists {
+		return nil
+	}
+
 	settings := defaultSettings()
 	if err := config.WriteConfig(configPath, settings); err != nil {
 		return fmt.Errorf("write config: %w", err)

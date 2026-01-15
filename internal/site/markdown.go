@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"fmt"
 	"html"
+	"path/filepath"
 	"regexp"
 	"strings"
 	"unicode"
-	"path/filepath"
 
 	"github.com/yuin/goldmark"
 	"github.com/yuin/goldmark/ast"
@@ -150,6 +150,15 @@ func preprocessDirectives(input string, fragmentRenderer func(string) (string, e
 
 		if name == "image" {
 			htmlBlock := renderImage(param)
+			out.WriteString("\n" + htmlBlock + "\n")
+			continue
+		}
+		if name == "button" {
+			htmlBlock, ok := renderButton(param)
+			if !ok {
+				out.WriteString(line + "\n")
+				continue
+			}
 			out.WriteString("\n" + htmlBlock + "\n")
 			continue
 		}
@@ -323,6 +332,46 @@ func renderImage(param string) string {
 	return fmt.Sprintf(`<img class="%s" src="%s"%s />`, className, html.EscapeString(path), style)
 }
 
+func renderButton(param string) (string, bool) {
+	parts := splitParams(param)
+	if len(parts) == 0 {
+		return "", false
+	}
+	label := strings.TrimSpace(parts[0])
+	if label == "" {
+		return "", false
+	}
+	attrs := map[string]string{}
+	for _, part := range parts[1:] {
+		kv := strings.SplitN(part, "=", 2)
+		if len(kv) != 2 {
+			continue
+		}
+		key := strings.ToLower(strings.TrimSpace(kv[0]))
+		value := strings.TrimSpace(kv[1])
+		attrs[key] = trimQuotes(value)
+	}
+
+	link := attrs["link"]
+	if link == "" {
+		return "", false
+	}
+
+	className := "qd-button"
+	if align, ok := attrs["align"]; ok {
+		switch strings.ToLower(align) {
+		case "left":
+			className += " qd-button-left"
+		case "center":
+			className += " qd-button-center"
+		case "right":
+			className += " qd-button-right"
+		}
+	}
+
+	return fmt.Sprintf(`<a class="%s" href="%s" role="button">%s</a>`, className, html.EscapeString(link), html.EscapeString(label)), true
+}
+
 func renderTabs(content string, fragmentRenderer func(string) (string, error)) (string, error) {
 	tabs := parseTabs(content)
 	if len(tabs) == 0 {
@@ -391,6 +440,19 @@ func splitParams(param string) []string {
 		}
 	}
 	return parts
+}
+
+func trimQuotes(value string) string {
+	if len(value) < 2 {
+		return value
+	}
+	if strings.HasPrefix(value, "\"") && strings.HasSuffix(value, "\"") {
+		return strings.TrimSuffix(strings.TrimPrefix(value, "\""), "\"")
+	}
+	if strings.HasPrefix(value, "'") && strings.HasSuffix(value, "'") {
+		return strings.TrimSuffix(strings.TrimPrefix(value, "'"), "'")
+	}
+	return value
 }
 
 func slugify(input string) string {

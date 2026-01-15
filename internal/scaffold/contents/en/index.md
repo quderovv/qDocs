@@ -7,7 +7,7 @@ description: Overview and the first steps with qDocs.
 
 qDocs is a static documentation generator. It turns Markdown files into a ready‑to‑host website without a database or app server.
 
-Version: 1.0.0
+Version: 1.1.0
 
 ## Project layout
 

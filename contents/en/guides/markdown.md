@@ -79,6 +79,12 @@ qdocs build -config settings.json
 :::image(/assets/logo.svg, width=160px)
 ```
 
+### Button
+
+```md
+:::button(Go to the guide, link="/guides/markdown", align=center)
+```
+
 Standard Markdown also works:
 
 ```md
