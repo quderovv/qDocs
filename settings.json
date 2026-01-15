@@ -1,0 +1,56 @@
+{
+  "site": {
+    "title": "qDocs",
+    "tagline": "Lightweight docs generator",
+    "logo": "/assets/logo.svg",
+    "accentColor": "#945bba",
+    "fontFamily": "Roboto",
+    "baseUrl": "http://localhost:8080",
+    "language": "ru",
+    "languages": ["ru", "en"]
+  },
+  "paths": {
+    "content": "contents",
+    "output": "public",
+    "assets": "assets"
+  },
+  "menu": [
+    {
+      "titles": { "ru": "Обзор", "en": "Overview" },
+      "children": [
+        { "titles": { "ru": "Введение", "en": "Introduction" }, "file": "index.md", "url": "/" },
+        { "titles": { "ru": "Установка и запуск", "en": "Installation and Run" }, "file": "getting-started.md" },
+        { "titles": { "ru": "Структура проекта", "en": "Project Structure" }, "file": "guides/structure.md" },
+        { "titles": { "ru": "Предпросмотр дизайна", "en": "Design Overview" }, "file": "design-overview.md", "url": "/design/" }
+      ]
+    },
+    {
+      "titles": { "ru": "Контент", "en": "Content" },
+      "children": [
+        { "titles": { "ru": "Создание страниц", "en": "Creating Pages" }, "file": "guides/pages.md" },
+        { "titles": { "ru": "Редактирование и меню", "en": "Editing and Navigation" }, "file": "guides/editing.md" },
+        { "titles": { "ru": "Изображения и медиа", "en": "Images and Media" }, "file": "guides/media.md" },
+        { "titles": { "ru": "Markdown и директивы", "en": "Markdown and Directives" }, "file": "guides/markdown.md" }
+      ]
+    },
+    {
+      "titles": { "ru": "Настройки", "en": "Configuration" },
+      "children": [
+        { "titles": { "ru": "settings.json", "en": "settings.json" }, "file": "guides/config.md" },
+        { "titles": { "ru": "Шапка и бренд", "en": "Header and Branding" }, "file": "guides/header.md" },
+        { "titles": { "ru": "Языки", "en": "Languages" }, "file": "guides/languages.md" }
+      ]
+    }
+  ],
+  "header": {
+    "links": [
+      { "label": "Discord", "url": "https://discord.com", "icon": "discord" },
+      { "label": "GitHub", "url": "https://github.com", "icon": "github" },
+      { "label": "Telegram", "url": "https://t.me", "icon": "telegram" }
+    ]
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 8080
+  }
+}
