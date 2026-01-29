@@ -139,7 +139,7 @@ title: Design Overview
 description: Visual inventory of available UI elements.
 ---
 ```
-
+ 
 ---
 
 ## Русский
@@ -163,20 +163,20 @@ qDocs собирает статический сайт из Markdown и вклю
 - Валидация конфига и `qdocs init`
 - Интерактивный TUI (сборка/предпросмотр/логи)
 
-### Быстрый старт
+### Быстрый старт:
 
 ```bash
 qdocs init
 qdocs
 ```
 
-### Только сборка
+### Только сборка:
 
 ```bash
 qdocs build -config settings.json
 ```
 
-### Локальный сервер предпросмотра
+### Локальный сервер предпросмотра:
 
 ```bash
 qdocs-server -config settings.json
